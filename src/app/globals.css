@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #090706;
+  --bg-espresso: #140f0c;
+  --bg-panel: rgba(18, 14, 12, 0.72);
+  --ivory: #f2ece4;
+  --ivory-muted: #a69c92;
+  --bronze: #c99b66;
+  --bronze-bright: #e5be8d;
+  --ember: #ff542b;
+  --ember-glow: rgba(255, 84, 43, 0.35);
+  --border-subtle: rgba(232, 223, 213, 0.14);
+}
+
+@theme inline {
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--ivory);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--ivory);
+  scroll-behavior: auto;
+  overflow-x: hidden;
+}
+
+body {
+  background: radial-gradient(circle at 68% 45%, #231712 0%, #110c0a 42%, #080605 100%);
+  color: var(--ivory);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle luxury film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Subtle gaming telemetry scanline / grid accents */
+.hud-grid {
+  background-image:
+    linear-gradient(to right, rgba(232, 223, 213, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 223, 213, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Editorial serif styling */
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-hud {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080605;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 155, 102, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(201, 155, 102, 0.6);
+}
+
+/* Hide default cursor only when custom cursor active on pointer: fine */
+@media (pointer: fine) {
+  body.custom-cursor-ready,
+  body.custom-cursor-ready a,
+  body.custom-cursor-ready button {
+    cursor: none !important;
+  }
+}
+
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.95; transform: scale(1.12); }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 2.8s ease-in-out infinite;
+}
+
+@keyframes scanBeam {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(400%); }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 5.5s linear infinite;
+}
